@@ -8,5 +8,13 @@ resource "aws_dx_bgp_peer" "dx_bgp_peers" {
   bgp_auth_key         = each.value.bgp_auth_key
   customer_address     = each.value.customer_address
   region               = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
