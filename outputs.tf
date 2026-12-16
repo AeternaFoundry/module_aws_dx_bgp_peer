@@ -18,6 +18,10 @@ output "dx_bgp_peers_bgp_asn" {
   description = "Map of bgp_asn values across all dx_bgp_peers, keyed the same as var.dx_bgp_peers except keys with no bgp_asn are omitted"
   value       = { for k, v in aws_dx_bgp_peer.dx_bgp_peers : k => v.bgp_asn if v.bgp_asn != null }
 }
+output "dx_bgp_peers_bgp_asn_long" {
+  description = "Map of bgp_asn_long values across all dx_bgp_peers, keyed the same as var.dx_bgp_peers except keys with no bgp_asn_long are omitted"
+  value       = { for k, v in aws_dx_bgp_peer.dx_bgp_peers : k => v.bgp_asn_long if v.bgp_asn_long != null && length(v.bgp_asn_long) > 0 }
+}
 output "dx_bgp_peers_bgp_auth_key" {
   description = "Map of bgp_auth_key values across all dx_bgp_peers, keyed the same as var.dx_bgp_peers except keys with no bgp_auth_key are omitted"
   value       = { for k, v in aws_dx_bgp_peer.dx_bgp_peers : k => v.bgp_auth_key if v.bgp_auth_key != null && length(v.bgp_auth_key) > 0 }
